@@ -25,7 +25,7 @@ Fila 1: encabezados. Una fila por perfume.
 | `frasco_disponible` | `si` o `no`. Vacío cuenta como `no` | No | `si` |
 | `decants_disponibles` | `si` o `no`. Vacío cuenta como `no` | No | `si` |
 | `revisar` | Marca interna de datos dudosos. No se muestra | No | `x` |
-| `imagen` | Link a la foto (https). Acepta links de compartir de Google Drive | No | `https://...` |
+| `imagen` | Link a la foto (https), o una foto incluida en el sitio (`fotos/hawas.jpg`). Acepta links de compartir de Google Drive | No | `https://...` |
 | `destacado` | `si` o `no`. Los destacados van primero | No | `si` |
 
 Palabras que la página reconoce en `uso` (sin importar mayúsculas ni acentos):

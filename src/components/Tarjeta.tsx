@@ -22,7 +22,7 @@ export function Tarjeta({ producto: p, alAbrir }: Props) {
           <Imagen
             src={p.imagen}
             semilla={p.nombre}
-            className={`aspect-[4/3] w-full ${agotado ? 'opacity-50 grayscale' : ''}`}
+            className={`aspect-square w-full ${agotado ? 'opacity-50 grayscale' : ''}`}
           />
           {agotado ? (
             <span className="absolute left-2 top-2 rounded-full bg-tinta px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-fondo">

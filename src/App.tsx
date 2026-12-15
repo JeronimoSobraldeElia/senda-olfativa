@@ -22,7 +22,7 @@ function Esqueleto() {
       <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4" aria-hidden>
         {Array.from({ length: 8 }, (_, i) => (
           <li key={i} className="cargando overflow-hidden rounded-xl border border-borde bg-papel">
-            <div className="aspect-[4/3] bg-arena" />
+            <div className="aspect-square bg-arena" />
             <div className="space-y-2 p-4">
               <div className="h-3 w-1/3 rounded bg-arena" />
               <div className="h-5 w-3/4 rounded bg-arena" />

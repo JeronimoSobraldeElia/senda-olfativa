@@ -8,9 +8,11 @@
  */
 export const FUENTES = {
   /** Hoja "productos" publicada como CSV. */
-  urlProductos: '',
+  urlProductos:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ62k97H8I6BOHnnyoOMOXma_PjwcwqseJuLOJG_Xjs7G4I35bO7vURELKl4Dc2FyePtKDhJquAHgZw/pub?gid=0&single=true&output=csv',
   /** Hoja "config" publicada como CSV. */
-  urlConfig: '',
+  urlConfig:
+    'https://docs.google.com/spreadsheets/d/e/2PACX-1vQ62k97H8I6BOHnnyoOMOXma_PjwcwqseJuLOJG_Xjs7G4I35bO7vURELKl4Dc2FyePtKDhJquAHgZw/pub?gid=985682457&single=true&output=csv',
 
   /** Copias locales (relativas a la raíz del sitio). */
   localProductos: 'datos/catalogo-senda-olfativa.csv',

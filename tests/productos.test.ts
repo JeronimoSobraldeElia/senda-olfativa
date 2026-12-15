@@ -161,7 +161,9 @@ describe('urlDeImagen', () => {
       'https://drive.google.com/thumbnail?id=ABC_123-x&sz=w800',
     )
     expect(urlDeImagen('https://ejemplo.com/foto.jpg')).toBe('https://ejemplo.com/foto.jpg')
-    expect(urlDeImagen('foto.jpg')).toBe('')
+    expect(urlDeImagen('fotos/hawas.jpg', './')).toBe('./fotos/hawas.jpg')
+    expect(urlDeImagen('javascript:alert(1)')).toBe('')
+    expect(urlDeImagen('una foto')).toBe('')
     expect(urlDeImagen('')).toBe('')
   })
 })

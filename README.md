@@ -65,6 +65,8 @@ A tener en cuenta:
   hoja.
 - Google tarda hasta unos 5 minutos en reflejar un cambio en el CSV publicado.
 - "Publicar en la web" hace públicos los datos de esas hojas. No poner ahí nada privado.
+- La columna `imagen` acepta un link `https://...` o una ruta a una foto incluida en el sitio
+  (`fotos/hawas.jpg`, dentro de `public/fotos/`). Las fotos actuales salieron del catálogo original.
 - Para confirmar que la página está leyendo la planilla, cambiar un valor (por ejemplo `aviso`) y
   recargar.
 
@@ -117,6 +119,7 @@ ejemplo con una GitHub Action que corra `npm ci && npm run build` y suba `dist`)
 
 ```
 public/datos/        copia local de las dos hojas (respaldo y demo)
+public/fotos/        fotos de los perfumes incluidas en el sitio (columna imagen: fotos/nombre.jpg)
 src/config.ts        URLs de la planilla y WhatsApp de prueba (único archivo de configuración)
 src/lib/             lógica pura, con tests
   csv.ts             parser CSV y normalización de encabezados

@@ -59,7 +59,7 @@ export function registroAProducto(r: Registro): Omit<Producto, 'id'> | null {
     decants,
     frascoDisponible: esSi(r.frasco_disponible),
     decantsDisponibles: esSi(r.decants_disponibles),
-    imagen: urlDeImagen(r.imagen),
+    imagen: urlDeImagen(r.imagen, import.meta.env?.BASE_URL ?? ''),
     destacado: esSi(r.destacado),
     etiquetas: etiquetasDeUso(uso),
     busqueda: normalizar(`${nombre} ${marca} ${notas.join(' ')}`),

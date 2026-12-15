@@ -44,6 +44,9 @@ Cuando vuelva a entrar, poné **si** otra vez.
    - **postimages.org** o **imgbb.com:** subí la foto y copiá el "enlace directo".
 2. Pegá el link en la columna `imagen` de ese perfume.
 
+Los perfumes que ya tienen foto dicen algo como `fotos/hawas.jpg`: dejalo así. Para cambiarla, reemplazalo
+por el link nuevo.
+
 Si el link no anda, no pasa nada: se ve el dibujo de un frasco.
 
 ## Destacar un perfume
