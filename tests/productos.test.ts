@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { armarConfig, parsearClavesConfig } from '../src/lib/configTienda'
 import { parsearCsv } from '../src/lib/csv'
+import { leerEstetica } from '../src/lib/estetica'
 import { FILTROS_INICIALES, filtrarYOrdenar } from '../src/lib/filtros'
 import { urlDeImagen } from '../src/lib/imagen'
 import {
@@ -152,6 +153,25 @@ describe('config', () => {
       demo: true,
     })
     expect(armarConfig(local, { demo: 'no' }).demo).toBe(false)
+  })
+})
+
+describe('estética', () => {
+  it('sale de la hoja config y tolera valores raros', () => {
+    const c = armarConfig(parsearClavesConfig('clave,valor\nTema,Noche\nvista,CARRUSEL\nevento,navidad'))
+    expect(c.estetica).toEqual({ tema: 'noche', vista: 'carrusel', tipografia: 'clasica', evento: 'navidad' })
+    expect(armarConfig({ tema: 'fucsia', vista: '' }).estetica).toEqual({
+      tema: 'clasico',
+      vista: 'grilla',
+      tipografia: 'clasica',
+      evento: '',
+    })
+  })
+
+  it('lo elegido en la demo pisa a la config', () => {
+    const base = armarConfig({ tema: 'rosa' }).estetica
+    expect(leerEstetica({ vista: 'lista' }, base)).toMatchObject({ tema: 'rosa', vista: 'lista' })
+    expect(leerEstetica({ evento: '' }, { ...base, evento: 'navidad' }).evento).toBe('')
   })
 })
 

@@ -109,3 +109,112 @@ dialog.hoja::backdrop {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- Estéticas: se eligen desde la hoja config (o la barra de demo) ---------- */
+
+html[data-tema='noche'] {
+  --color-fondo: #0e1424;
+  --color-papel: #161d31;
+  --color-arena: #1f2740;
+  --color-borde: #2f3a5a;
+  --color-tinta: #f3eee5;
+  --color-humo: #aab2c8;
+  --color-bronce: #d2ab66;
+  --color-bronce-oscuro: #e3c283;
+  --color-alerta: #f2a98f;
+  color-scheme: dark;
+}
+
+html[data-tema='esmeralda'] {
+  --color-fondo: #f4f7f3;
+  --color-arena: #e5ede5;
+  --color-borde: #d2ded3;
+  --color-tinta: #14261e;
+  --color-humo: #4c5e55;
+  --color-bronce: #1f6b4f;
+  --color-bronce-oscuro: #17523c;
+}
+
+html[data-tema='rosa'] {
+  --color-fondo: #fbf5f4;
+  --color-arena: #f3e5e3;
+  --color-borde: #e8d4d1;
+  --color-tinta: #2a1719;
+  --color-humo: #6a5153;
+  --color-bronce: #8e3b4a;
+  --color-bronce-oscuro: #732d3a;
+}
+
+/* Un evento pisa los colores del tema mientras dure. */
+html[data-evento='navidad'] {
+  --color-fondo: #fbf7f0;
+  --color-papel: #ffffff;
+  --color-arena: #f2e8dc;
+  --color-borde: #e6d8c6;
+  --color-tinta: #17301f;
+  --color-humo: #4f6053;
+  --color-bronce: #a3262a;
+  --color-bronce-oscuro: #7f1d21;
+  --color-alerta: #9a3412;
+  color-scheme: light;
+}
+
+html[data-tipografia='moderna'] {
+  --font-titulo: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial, sans-serif;
+}
+html[data-tipografia='moderna'] .font-titulo {
+  letter-spacing: -0.02em;
+  font-size: 0.88em;
+  line-height: 1.2;
+}
+html[data-tipografia='moderna'] h1.font-titulo {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+/* Carrusel: filas que se deslizan con el dedo. */
+.carrusel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1rem;
+  margin-inline: -1rem;
+  padding: 0.25rem 1rem 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-borde) transparent;
+}
+.carrusel > li {
+  flex: 0 0 auto;
+  width: min(62vw, 15rem);
+  scroll-snap-align: start;
+}
+
+/* Nieve del especial de Navidad. */
+.nieve {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  pointer-events: none;
+}
+.nieve span {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(23 48 31 / 0.1);
+  opacity: 0.9;
+  animation: caer linear infinite;
+}
+@keyframes caer {
+  to {
+    transform: translate3d(24px, 105vh, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nieve {
+    display: none;
+  }
+}

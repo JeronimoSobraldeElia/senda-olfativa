@@ -93,7 +93,7 @@ export function Detalle({ producto: p, whatsapp, alCerrar, alAgregar }: Props) {
 
   return (
     <Hoja titulo={p.nombre} alCerrar={alCerrar} pie={pie}>
-      <Imagen src={p.imagen} semilla={p.nombre} className="aspect-square w-full rounded-xl" />
+      <Imagen src={p.imagen} className="aspect-square w-full rounded-xl" />
 
       <div className="mt-4">
         {p.marca && (

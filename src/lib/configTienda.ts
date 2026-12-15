@@ -1,5 +1,6 @@
 import { parsearCsv } from './csv'
 import { limpiarPrecio } from './precios'
+import { leerEstetica, type Estetica } from './estetica'
 import { esSi, normalizarClave } from './texto'
 
 export interface ConfigTienda {
@@ -15,6 +16,10 @@ export interface ConfigTienda {
   aviso: string
   horarioRespuesta: string
   demo: boolean
+  /** Colores, vista, tipografía y evento del sitio. */
+  estetica: Estetica
+  /** Texto de la banda del evento (ej. Navidad). Vacío = texto genérico. */
+  textoEvento: string
 }
 
 export type ClavesConfig = Record<string, string>
@@ -52,5 +57,12 @@ export function armarConfig(local: ClavesConfig, remota: ClavesConfig = {}): Con
     aviso: c.aviso ?? '',
     horarioRespuesta: c.horario_respuesta ?? '',
     demo: esSi(c.demo),
+    estetica: leerEstetica({
+      tema: c.tema,
+      vista: c.vista,
+      tipografia: c.tipografia,
+      evento: c.evento ?? '',
+    }),
+    textoEvento: c.texto_evento ?? '',
   }
 }

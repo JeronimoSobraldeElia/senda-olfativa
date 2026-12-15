@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
+import { BarraDemo, Nieve } from './components/BarraDemo'
 import { Carrito } from './components/Carrito'
 import { Detalle } from './components/Detalle'
 import { PanelFiltros } from './components/Filtros'
 import { IconoBolsa } from './components/Iconos'
-import { Tarjeta } from './components/Tarjeta'
+import { Listado } from './components/Listado'
 import { WHATSAPP_PRUEBA } from './config'
 import { useCarrito } from './hooks/useCarrito'
 import { useDatos } from './hooks/useDatos'
+import { useEstetica } from './hooks/useEstetica'
 import { useRuta } from './hooks/useRuta'
 import { calcularTotales, resolverCarrito, type ItemCarrito } from './lib/carrito'
 import { armarConfig } from './lib/configTienda'
@@ -45,6 +47,7 @@ export default function App() {
 
   const config = datos?.config ?? CONFIG_VACIA
   const productos = useMemo(() => datos?.productos ?? [], [datos])
+  const { estetica, hayCambios, cambiar, restablecer } = useEstetica(config.estetica, config.demo)
   const whatsapp = WHATSAPP_PRUEBA.replace(/\D/g, '') || config.whatsapp
 
   const visibles = useMemo(() => filtrarYOrdenar(productos, filtros), [productos, filtros])
@@ -93,7 +96,26 @@ export default function App() {
         </p>
       )}
 
+      {estetica.evento === 'navidad' && (
+        <>
+          <Nieve />
+          <p className="bg-bronce px-4 py-2.5 text-center text-sm font-medium text-fondo">
+            <span aria-hidden>✦ </span>
+            {config.textoEvento || 'Especial de Navidad · Ideas para regalar'}
+            <span aria-hidden> ✦</span>
+          </p>
+        </>
+      )}
+
       <header className="sticky top-0 z-10 border-b border-borde bg-fondo/95 backdrop-blur">
+        {config.demo && (
+          <BarraDemo
+            estetica={estetica}
+            hayCambios={hayCambios}
+            alCambiar={cambiar}
+            alRestablecer={restablecer}
+          />
+        )}
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
           <a href="#" className="font-titulo text-[1.7rem] font-semibold leading-none tracking-tight">
             {datos ? config.nombreTienda : ' '}
@@ -111,7 +133,7 @@ export default function App() {
             <IconoBolsa />
             <span>Tu pedido</span>
             {unidades > 0 && (
-              <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-bronce px-1.5 text-xs font-semibold text-white tabular-nums">
+              <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-bronce px-1.5 text-xs font-semibold text-fondo tabular-nums">
                 {unidades}
               </span>
             )}
@@ -171,11 +193,11 @@ export default function App() {
                 </button>
               </div>
             ) : (
-              <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
-                {visibles.map((p) => (
-                  <Tarjeta key={p.id} producto={p} alAbrir={(x) => abrir(`p/${x.id}`)} />
-                ))}
-              </ul>
+              <Listado
+                productos={visibles}
+                vista={estetica.vista}
+                alAbrir={(x) => abrir(`p/${x.id}`)}
+              />
             )}
           </>
         )}

@@ -148,6 +148,17 @@ tests/               tests unitarios
   no se incluye en el pedido. Los precios del carrito son siempre los de la planilla en ese momento.
 - `localStorage` no disponible: el carrito funciona en memoria.
 
+## Estéticas y barra de demo
+
+El sitio tiene cuatro temas de color, tres vistas del catálogo (grilla, carrusel por marca, lista),
+dos tipografías y una edición especial de Navidad. Se fijan desde la hoja `config` con las claves
+`tema`, `vista`, `tipografia`, `evento` y `texto_evento` (ver
+[plantilla-planilla.md](plantilla-planilla.md)).
+
+Mientras `demo` esté en `si`, arriba aparece una barra con el botón "Estéticas" para probarlas en
+vivo. Lo que se elige ahí se guarda solo en ese navegador y no cambia la planilla.
+
 ## Quitar la etiqueta "Demo"
 
-En la hoja `config`, poner `no` en la clave `demo` (o borrar la fila).
+En la hoja `config`, poner `no` en la clave `demo` (o borrar la fila). Desaparecen la etiqueta del
+pie y la barra de estéticas.

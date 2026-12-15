@@ -1,19 +1,10 @@
 import { useEffect, useState } from 'react'
 
-const TONOS = ['#efe7da', '#e9e4dc', '#ece3d8', '#e6e3da', '#f0e6dc']
-
-function tonoPara(texto: string): string {
-  let suma = 0
-  for (let i = 0; i < texto.length; i++) suma = (suma + texto.charCodeAt(i)) % 997
-  return TONOS[suma % TONOS.length]
-}
-
-/** Frasco genérico dibujado en línea, sobre un tono suave que varía por perfume. */
-function Placeholder({ semilla }: { semilla: string }) {
+/** Frasco genérico dibujado en línea. */
+function Placeholder() {
   return (
     <div
-      className="flex h-full w-full items-center justify-center"
-      style={{ background: tonoPara(semilla) }}
+      className="flex h-full w-full items-center justify-center bg-arena"
       aria-hidden
     >
       <svg
@@ -35,13 +26,11 @@ function Placeholder({ semilla }: { semilla: string }) {
 
 interface Props {
   src: string
-  /** Texto para generar el tono del placeholder (nombre del perfume). */
-  semilla: string
   className?: string
 }
 
 /** Foto del producto con carga diferida. Si no hay o falla, muestra el placeholder. */
-export function Imagen({ src, semilla, className = '' }: Props) {
+export function Imagen({ src, className = '' }: Props) {
   const [fallo, setFallo] = useState(false)
   useEffect(() => setFallo(false), [src])
 
@@ -58,7 +47,7 @@ export function Imagen({ src, semilla, className = '' }: Props) {
           className="h-full w-full object-cover"
         />
       ) : (
-        <Placeholder semilla={semilla} />
+        <Placeholder />
       )}
     </div>
   )

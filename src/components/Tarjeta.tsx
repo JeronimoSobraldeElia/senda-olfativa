@@ -21,7 +21,6 @@ export function Tarjeta({ producto: p, alAbrir }: Props) {
         <div className="relative w-full">
           <Imagen
             src={p.imagen}
-            semilla={p.nombre}
             className={`aspect-square w-full ${agotado ? 'opacity-50 grayscale' : ''}`}
           />
           {agotado ? (

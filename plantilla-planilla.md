@@ -53,7 +53,17 @@ Dos columnas: `clave` y `valor`. Una fila por dato.
 | `texto_demora` | Los envíos tardan entre 1 y 15 días en salir | Texto informativo y recordatorio en el carrito |
 | `aviso` | (vacío) | Si tiene texto, se muestra como banda arriba de todo |
 | `horario_respuesta` | Suelo contestar después de las 15 hs | Texto informativo |
-| `demo` | si | Muestra la etiqueta "Demo" en el pie. `no` la quita |
+| `demo` | si | Muestra la etiqueta "Demo" en el pie y la barra "Estéticas" arriba. `no` quita las dos |
+
+Claves opcionales de estética (si no están, se usa el valor por defecto):
+
+| Clave | Valores | Por defecto | Qué hace |
+|---|---|---|---|
+| `tema` | `clasico`, `noche`, `esmeralda`, `rosa` | `clasico` | Colores del sitio |
+| `vista` | `grilla`, `carrusel`, `lista` | `grilla` | Cómo se muestra el catálogo |
+| `tipografia` | `clasica`, `moderna` | `clasica` | Letra de los títulos |
+| `evento` | `navidad` o vacío | vacío | Edición especial: colores, banda arriba y nieve |
+| `texto_evento` | texto libre | (genérico) | Texto de la banda del evento |
 
 ## Validaciones recomendadas en Google Sheets
 
